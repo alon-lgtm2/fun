@@ -2829,6 +2829,626 @@ winterProgram.push({"id":199,"city":"Leiden","days":[0,1,2,3,4,5,8,9,10,11,12,14
 {"id":202,"city":"Amsterdam","days":[3,4,10,11],"h":"11:00 עד 13:00","price":"p","age":4,"max":12,"place":"i","title":"מה אפשר לעשות ממכל תרסיס ריק?","desc":"במוזיאון אמנות הרחוב STRAAT מקשטים מכל ריק והופכים אותו לדמות או לקישוט לחדר. החומרים כלולים בכרטיס למוזיאון. נכנסים לסדנה בלי הרשמה, ילדים צעירים בליווי מבוגר. מומלץ לקנות כרטיס למוזיאון מראש.","url":"https://www.straatmuseum.com/workshops/inloopactiviteit-kerstvakantie","loc":["NH",52.4,4.89],"photo":202,"venue":"STRAAT Museum","category":"workshop"},
 {"id":203,"city":"Den Helder","days":[0,1,3,4,5,8,10,11,14,15],"h":"10:00 עד 16:00","price":"f","age":3,"max":8,"place":"o","title":"מחפשים סימני חורף בטבע","desc":"בדלפק של מרכז המבקרים De Helderse Vallei שואלים כרטיס עם דברים לחפש בדרך ויוצאים לטיול עם הקטנים. כשחוזרים מוסרים את הכרטיס למשפחה הבאה. חינם, בלי הרשמה.","url":"https://www.deheldersevallei.nl/agenda/winterzoekspel/","loc":["NH",52.93,4.74],"photo":203,"venue":"De Helderse Vallei"},
 {"id":204,"city":"Bennebroek","days":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"h":"10:00 עד 11:00","price":"p","age":2,"max":6,"place":"o","title":"שעה על הקרח רק לקטנטנים","desc":"ב־Bennebroek Winter Wonderland פותחים את הבוקר עם שעה לילדים עד גיל שש. אפשר להיעזר בבובי, מתקן תמיכה להחלקה. הורים יכולים לעלות בנעליים רגילות. €3.50 למשתתף, כולל הורה שמחליק. בדקו בקופה אם נותר מקום.","url":"https://bennebroekwinterwonderland.nl/informatie/agenda/","loc":["NH",52.32,4.6],"photo":204,"venue":"Geitenwei, Bennebroekerlaan","category":"sport"});
+// The editorial sequence only reorders events still present after date and distance filtering.
+const dayPicks=[[205,154,99,38,107],[153,213,8,125,18],[212,36,76,143,174],[219,106,53,176,62],[202,147,25,155,193],[141,56,123,60,156],[221,206,160,2,71],[210,183,204,59,214],[34,207,55,22,157],[51,37,200,121,101],[220,48,196,211,136],[148,78,170,158,1],[42,52,128,142,127],[208,49,67,3,100],[50,216,66,203,119],[209,218,222,199,192]];
+const extraOutings=[
+ {
+  "id": 205,
+  "city": "Utrecht",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "h": "שבת וראשון 10:00 עד 20:00. בשאר הימים 12:00 עד 20:00",
+  "age": 4,
+  "max": 18,
+  "place": "o",
+  "price": "f",
+  "title": "החלקה חינם ליד התחנה",
+  "venue": "U on Ice, Jaarbeursplein",
+  "desc": "יוצאים מהתחנה לכיוון Jaarbeursplein ועולים על קרח אמיתי. אפשר לשאול מחליקיים במידות 29 עד 48 תמורת פיקדון של €5 בכרטיס. חובה להביא כפפות או לקנות במקום ב־€2.95. אין צורך להזמין להחלקה חופשית. ההשאלה מסתיימת ב־19:30.",
+  "url": "https://uonice.nl/veelgestelde-vragen",
+  "photo": 205,
+  "image": "https://assets.plaece.nl/odp-ubase/image/20251223-rubenphilipse-thegroundbreakers-uonice-lr-17_1180773898.jpg",
+  "loc": [
+   "UT",
+   52.09,
+   5.12
+  ],
+  "category": "sport",
+  "star": 1
+ },
+ {
+  "id": 206,
+  "city": "Utrecht",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   14,
+   15
+  ],
+  "h": "בדרך כלל 10:00 עד 17:00. בשבת 11:00, בראשון וב־26.12 מ־11:30, ב־25.12 מ־12:00. ב־24 וב־31.12 עד 15:30",
+  "age": 3,
+  "max": 18,
+  "place": "i",
+  "price": "f",
+  "title": "מי מצא את המלך על הסוס?",
+  "venue": "Museum Catharijneconvent, Lange Nieuwstraat 38",
+  "desc": "בין 600 דמויות מנאפולי מהמאה ה־18 מתחבאים נגנים, רוכלים ומלך שעובר ליד מגדל הדום. כל אחד בוחר דמות והשאר צריכים לגלות אותה לפי שלושה רמזים. הכניסה לתצוגת המולד חופשית. לשאר המוזיאון יש כרטיס נפרד.",
+  "url": "https://www.catharijneconvent.nl/tentoonstellingen/de-mooiste-kerststal-van-nederland/",
+  "photo": 206,
+  "image": "https://fd-cdn.nl/12602-mcc-website-prd/media/images/WhatsApp_Image_2023-12-06_at_16.59.25.width-340.jpg",
+  "loc": [
+   "UT",
+   52.09,
+   5.12
+  ],
+  "category": "indoor",
+  "star": 1
+ },
+ {
+  "id": 207,
+  "city": "Utrecht",
+  "days": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "h": "11:00 עד 16:00. בשבת עד 15:15, בראשון מ־12:30. ב־24.12 עד 15:00, ב־25.12 וב־3.1 בין 12:00 ל־17:00",
+  "age": 2,
+  "max": 18,
+  "place": "i",
+  "price": "f",
+  "title": "שלוש כבשים וגמל אחד",
+  "venue": "Domkerk, Domplein",
+  "desc": "את האיורים מספר חג המולד של דיק ברונה אפשר לראות בכנסיית הדום. תנו לקטנים לחפש את הגמל ולספור את הכבשים. ביקור קצר שאפשר לשלב בטיול במרכז. בזמן תפילות וקונצרטים ייתכנו שינויים.",
+  "url": "https://domkerk.nl/agenda/kerststal-dick-bruna",
+  "photo": 207,
+  "image": "https://domkerk.nl/wp-content/smush-webp/bruna-kerststal-1024x698.jpg.webp",
+  "loc": [
+   "UT",
+   52.09,
+   5.12
+  ],
+  "category": "indoor",
+  "star": 1
+ },
+ {
+  "id": 208,
+  "city": "Utrecht",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "h": "17:00 עד 22:00",
+  "age": 0,
+  "max": 18,
+  "place": "o",
+  "price": "f",
+  "title": "הציורים של העיר עולים על הקיר",
+  "venue": "Kleur de Stad, Korte Minrebroederstraat 2",
+  "desc": "דפי צביעה של תושבים הופכים להקרנה ענקית על בית העירייה, בליווי פסנתר. לכו לצד של Café de Zaak. מהתעלה לא רואים את החזית הנכונה. ההגשה הסתיימה, ואפשר לבוא לראות ולשמוע בחינם.",
+  "url": "https://www.kleurdestad.nl/utrecht/utrecht-2026/",
+  "photo": 208,
+  "image": "https://assets.plaece.nl/odp-ubase/image/kvk-2026-artist-impression-v05-text-2880x1620-1_540423061.jpg",
+  "loc": [
+   "UT",
+   52.09,
+   5.12
+  ],
+  "category": "music",
+  "illustration": true,
+  "star": 1
+ },
+ {
+  "id": 209,
+  "city": "Utrecht",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "h": "מהשקיעה ועד חצות",
+  "age": 4,
+  "max": 18,
+  "place": "o",
+  "price": "f",
+  "title": "תשע תחנות אור בעיר העתיקה",
+  "venue": "Utrecht Lumen",
+  "desc": "במסלול של כשלושה קילומטרים מחפשים יצירות אור על גשרים, במנהרה ובקירות שבדרך כלל חולפים על פניהם. אפשר לבחור רק את המנהרה ואת הגשרים במפה. הטיול העצמאי חופשי, הסיור עם מדריך נפרד.",
+  "url": "https://www.ontdek-utrecht.nl/route/88806/wandeling-utrecht-lumen",
+  "photo": 209,
+  "image": "https://assets.plaece.nl/thumb/3O2bonR8ny6bjXnW_s0XtQbkMiIM_CVjd9-muJOHQPc/resizing_type%3Aauto/width%3A1024/height%3A1024/gravity%3Asm/aHR0cHM6Ly9hc3NldHMucGxhZWNlLm5sL29kcC11YmFzZS9pbWFnZS91dHJlY2h0LWNlbnRydW0tYnV1cmtlcmtob2YtamVsbGUtdmVyaG9la3MtbG93cmVzLTI2NjktbGFyZ2UtNjgzeDEwMjRfMzM2OTIxMjEzLmpwZw.jpg",
+  "loc": [
+   "UT",
+   52.09,
+   5.12
+  ],
+  "category": "outdoor",
+  "star": 1
+ },
+ {
+  "id": 210,
+  "city": "Utrecht",
+  "days": [
+   0,
+   1,
+   3,
+   4,
+   5,
+   7,
+   8,
+   10,
+   11,
+   12,
+   14,
+   15
+  ],
+  "h": "11:00 עד 17:00",
+  "age": 9,
+  "max": 18,
+  "place": "i",
+  "price": "p",
+  "title": "אוטרכט על רכבות קטנטנות",
+  "venue": "Centraal Museum, Graffiti",
+  "desc": "בתערוכה בנו גרסה מיניאטורית של אוטרכט עם קרונות רכבת מצוירים. חפשו את העיר ואז הוסיפו חלק משלכם לקולאז׳ שהולך וגדל. עד גיל 17 כולל חינם, מבוגרים בכרטיס. סדנת הריסוס בתאריך נפרד.",
+  "url": "https://www.centraalmuseum.nl/tentoonstellingen/graffiti",
+  "photo": 210,
+  "image": "https://cdn.sanity.io/images/n5cvk7oo/production/660e87cf4b0bc3762b9df73591db19113fbbd5d4-1440x900.jpg?auto=format&fit=max&q=75&w=720",
+  "loc": [
+   "UT",
+   52.09,
+   5.12
+  ],
+  "category": "indoor",
+  "museumkaart": true,
+  "star": 1
+ },
+ {
+  "id": 211,
+  "city": "Haarlem",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   14,
+   15
+  ],
+  "h": "14:00 עד 16:30. ב־24 וב־31.12 עד 16:00",
+  "age": 8,
+  "max": 18,
+  "place": "i",
+  "price": "p",
+  "title": "מה הייתם ממציאים במיינקראפט?",
+  "venue": "Teylers Museum, Voorzaal",
+  "desc": "מסתכלים על מכשירי מדידה של מדענים, ואז עולים לקומה הראשונה ובונים המצאה משלכם במיינקראפט. מצטרפים לכעשר דקות במהלך הפעילות. יש מעלית. כניסה למוזיאון עד גיל 5 חינם, בגילי 6 עד 17 €2.50, למבוגר €18.50. Museumkaart מתקבל.",
+  "url": "https://teylersmuseum.nl/nl/zien-en-doen/kerstvakantie-in-teylers-museum",
+  "photo": 211,
+  "image": "https://teylers-museum.b-cdn.net/images/y0okf1lj/production/879a92bc37806ada2afc9af1680b92bbc4c4c06a-3072x4080.jpg?auto=format&w=820",
+  "loc": [
+   "NH",
+   52.38,
+   4.64
+  ],
+  "category": "workshop",
+  "museumkaart": true,
+  "star": 1
+ },
+ {
+  "id": 212,
+  "city": "Haarlem",
+  "days": [
+   2,
+   3,
+   9,
+   10
+  ],
+  "h": "11:00 עד 12:30",
+  "age": 4,
+  "max": 18,
+  "place": "i",
+  "price": "p",
+  "title": "שמונה פירות מסתתרים בציורים",
+  "venue": "Teylers Museum, Eerste Schilderijenzaal",
+  "desc": "באולם הציורים הראשון מחפשים שמונה סוגים של פירות ואז מציירים ארוחת פירות משלכם. אפשר להצטרף לכמה דקות ולהמשיך הלאה. כניסה למוזיאון עד גיל 5 חינם, בגילי 6 עד 17 €2.50, למבוגר €18.50. Museumkaart מתקבל.",
+  "url": "https://teylersmuseum.nl/nl/zien-en-doen/kerstvakantie-in-teylers-museum",
+  "photo": 212,
+  "image": "https://teylers-museum.b-cdn.net/images/y0okf1lj/production/ee4fc941229ab5eb5bd7e3914511cb695745e8cc-6028x7375.jpg?auto=format&w=820",
+  "loc": [
+   "NH",
+   52.38,
+   4.64
+  ],
+  "category": "workshop",
+  "museumkaart": true,
+  "star": 1
+ },
+ {
+  "id": 213,
+  "city": "Haarlem",
+  "days": [
+   1,
+   4,
+   8,
+   11,
+   15
+  ],
+  "h": "13:00, 14:00 או 15:00. כל סבב 45 דקות",
+  "age": 6,
+  "max": 18,
+  "place": "i",
+  "price": "p",
+  "title": "מובייל של דברים שעפים",
+  "venue": "Teylers Museum, Educatief Paviljoen",
+  "desc": "מטוס, גלשן או צלחת מעופפת? בוחרים מה יתנדנד ברוח ומכינים מובייל לתלייה בבית. מיועד לילדי בית ספר יסודי. לביתן שמאחורי בית הקפה מגיעים במדרגות בלבד. בדקו מקום בסבב. כניסה למוזיאון עד גיל 5 חינם, בגילי 6 עד 17 €2.50, למבוגר €18.50. Museumkaart מתקבל.",
+  "url": "https://teylersmuseum.nl/nl/zien-en-doen/kerstvakantie-in-teylers-museum",
+  "photo": 213,
+  "image": "https://teylers-museum.b-cdn.net/images/y0okf1lj/production/b29223139e969e1ac695011354b6e6f7336cda95-3150x2362.jpg?auto=format&w=820",
+  "loc": [
+   "NH",
+   52.38,
+   4.64
+  ],
+  "category": "workshop",
+  "museumkaart": true,
+  "star": 1
+ },
+ {
+  "id": 214,
+  "city": "Kraggenburg",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "h": "17:00 עד 21:00",
+  "age": 4,
+  "max": 18,
+  "place": "o",
+  "price": "f",
+  "title": "אורות ביער במבוק ועל החוף",
+  "venue": "Netl, Leemringweg 19",
+  "desc": "בפארק Netl יוצאים אחרי החשכה לחפש פסלי אור בין קני הבמבוק ועל החוף. הורידו את המפה מראש ובחרו קטע שמתאים לילדים. הכניסה בחורף חופשית למשפחה של פחות מעשרה. לקבוצות מעשרה משתתפים יש תעריף נפרד.",
+  "url": "https://www.visitflevoland.nl/nl/agenda/3315573813/lichtpuntjesroute",
+  "photo": 214,
+  "image": "https://www.netl.nl/l/library/download/urn%3Auuid%3A82d8d939-3650-4206-a13e-58b067eab1cf/netl%2Blichtroute_fc-3798.jpg?color=ffffff&height=300&scaleType=2&scaleType=6&width=450",
+  "loc": [
+   "FL",
+   52.66,
+   5.9
+  ],
+  "category": "outdoor",
+  "star": 1
+ },
+ {
+  "id": 216,
+  "city": "Eindhoven",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   14,
+   15
+  ],
+  "h": "11:00 עד 17:00",
+  "age": 8,
+  "max": 18,
+  "place": "i",
+  "price": "p",
+  "title": "איך נראה העתיד של פעם?",
+  "venue": "Next Nature Museum, Evoluon",
+  "desc": "בתוך המבנה שנראה כמו חללית, מחפשים ב־RetroFuture תחזית שכבר התגשמה ואחת שעדיין מחכים לה. עד גיל 3 חינם, בגילי 4 עד 12 €5, בגילי 13 עד 17 €8.50, למבוגר €17.50. Museumkaart מתקבל. מציאות מדומה וחדר בריחה בתשלום נוסף.",
+  "url": "https://nextnature.org/nl/events/kerstvakantie",
+  "photo": 216,
+  "image": "https://nextnature.org/_ipx/w_1500%26q_80/https%3A/cms.nextnature.net/media/pages/events/kerstvakantie/8bb3f3f469-1796112984/kerstvakantie_gezin_2026_kl.jpg",
+  "loc": [
+   "NB",
+   51.44,
+   5.47
+  ],
+  "category": "indoor",
+  "museumkaart": true,
+  "star": 1
+ },
+ {
+  "id": 218,
+  "city": "Assen",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   14,
+   15
+  ],
+  "h": "מומלץ להגיע בין 11:00 ל־17:00",
+  "age": 6,
+  "max": 18,
+  "place": "i",
+  "price": "p",
+  "title": "איך צדים ממותה בלי להתקרב אליה?",
+  "venue": "Drents Museum, Brink 1",
+  "desc": "באולם האדם במתחם Labyrinthia רואים כלי צור בני 50 אלף שנה. במשחק עוזרים לציידים להוביל ממותה אל מלכודת. עד גיל 17 כולל חינם. מבוגר €17.50 לפי הקופה המקוונת. ייתכן שצריך עזרה בהוראות המשחק.",
+  "url": "https://drentsmuseum.nl/activiteiten/mammoetjacht",
+  "photo": 218,
+  "image": "https://drentsmuseum.nl/media/1/tentoonstellingen/2024-Labyrinthia/Zaal-van-de-Mens/_480x579_crop_center-center_82_none_ns/Zaal-van-de-Mens-DM-Lab-59-Sake-Elzinga_2024-11-26-100755_ouff.jpg?v=1782817403%2C0.5523%2C0.2925",
+  "loc": [
+   "DR",
+   52.99,
+   6.56
+  ],
+  "category": "indoor",
+  "museumkaart": true,
+  "star": 1
+ },
+ {
+  "id": 219,
+  "city": "Vlissingen",
+  "days": [
+   3,
+   4,
+   10,
+   11
+  ],
+  "h": "נכנסים בין 13:00 ל־16:00. כדאי להקדיש כשעה",
+  "age": 4,
+  "max": 18,
+  "place": "i",
+  "price": "p",
+  "title": "מדפיסים ירח בעזרת ניילון בועות",
+  "venue": "muZEEum, Nieuwendijk 11",
+  "desc": "מכפתורים, קרטון וניילון בועות יוצרים מכתשים ומדפיסים את הירח על נייר שחור. בזמן שהדף מתייבש מטיילים במוזיאון. מגיל שש אפשר לבד, צעירים יותר עם מבוגר. הסדנה כלולה בכרטיס למוזיאון. אין תשלום במזומן.",
+  "url": "https://www.muzeeum.nl/de/node/484",
+  "photo": 219,
+  "image": "https://www.muzeeum.nl/sites/default/files/styles/16/public/2026-11/_nik5286_x.jpg.JPG?itok=gZLRatqT",
+  "loc": [
+   "ZE",
+   51.44,
+   3.57
+  ],
+  "category": "workshop",
+  "star": 1
+ },
+ {
+  "id": 220,
+  "city": "Middelburg",
+  "days": [
+   3,
+   4,
+   5,
+   7,
+   8,
+   10,
+   11,
+   12,
+   14,
+   15
+  ],
+  "h": "11:15 עד 13:45",
+  "age": 4,
+  "max": 18,
+  "place": "i",
+  "price": "p",
+  "title": "מכינים עששית במנזר",
+  "venue": "Zeeuws Museum",
+  "desc": "בסטודיו הפתוח של המוזיאון מחכים חומרים להכנת עששית קטנה בהשראת המנזר. מגיל ארבע בליווי מבוגר. הסדנה כלולה בכניסה. עד גיל 18 כולל בחינם, למבוגר €16. Museumkaart מתקבל.",
+  "url": "https://www.zeeuwsmuseum.nl/nl/activiteiten/maak-je-eigen-abdijlichtje",
+  "photo": 220,
+  "image": "https://dcctvyad2w3j4.cloudfront.net/abdijlampjes-1.jpg",
+  "loc": [
+   "ZE",
+   51.5,
+   3.61
+  ],
+  "category": "workshop",
+  "museumkaart": true,
+  "star": 1
+ },
+ {
+  "id": 221,
+  "city": "Amsterdam",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "h": "המוזיאון פתוח 10:00 עד 17:30. את זמני הפעילויות בודקים במקום",
+  "age": 7,
+  "max": 18,
+  "place": "i",
+  "price": "p",
+  "title": "כמה מהלכים צריך כדי לצלצל בפעמון?",
+  "venue": "NEMO, Oosterdok 2",
+  "desc": "בונים תגובת שרשרת עם דומינו, נדנדה ומעוט. במעבדת החורף בודקים גם מה הקשר בין מלח לקרח. ייתכן שצריך לתרגם הוראות. מגיל ארבע €21.50, או עם Museumkaart. בוחרים שעת כניסה מראש. בקופה רק אם נשאר מקום.",
+  "url": "https://www.nemosciencemuseum.nl/doen/activiteit/kerstvakantie",
+  "photo": 221,
+  "image": "https://cdn.sanity.io/images/49fr30wg/production/5477137f798a1e238c291141d48315f31ad03b2c-2000x1334.jpg?auto=format&fit=crop&h=1760&rect=91%2C0%2C1819%2C1334&w=2400",
+  "loc": [
+   "NH",
+   52.37,
+   4.9
+  ],
+  "category": "workshop",
+  "museumkaart": true,
+  "star": 1
+ },
+ {
+  "id": 222,
+  "city": "Scheveningen",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "h": "טיול עצמאי באור יום",
+  "age": 2,
+  "max": 18,
+  "place": "o",
+  "price": "f",
+  "title": "מחפשים את פינוקיו בטיילת",
+  "venue": "SprookjesBeelden aan Zee, Strandweg 13",
+  "desc": "בחרו פסל ברונזה, הסתירו את השם ונסו לזהות את הסיפור. בטיילת מתחבאים גם חייל הבדיל ומובי דיק. אפשר לקצר בכל שלב אם מתחילה רוח. הכניסה למרפסת הפסלים חופשית. המוזיאון עצמו נפרד.",
+  "url": "https://denhaag.com/nl/sprookjesbeelden-aan-zee",
+  "photo": 222,
+  "image": "https://denhaag.com/sites/default/files/styles/keyvisual_1220x640/public/dbffc905-2f19-43c3-b2f0-b27716cdb7f0.jpg?h=99484e2a&itok=YOzf1bUs",
+  "loc": [
+   "ZH",
+   52.11,
+   4.28
+  ],
+  "category": "outdoor",
+  "star": 1
+ }
+];
+for(const item of extraOutings){winterPhotos[item.photo]=item.image;winterProgram.push(item)}
+function rankHoliday(rows,date,recent){
+  const day=winterDates.indexOf(date);
+  const picks=dayPicks[day]||[];
+  const byId=new Map(rows.map(e=>[e.id-260000,e]));
+  const first=picks.map(n=>byId.get(n)).filter(Boolean);
+  const rest=rows.filter(e=>!first.includes(e));
+  function score(e){
+    return (e.days.length===1?150:e.days.length<=3?85:0)+(e.isNew?62:0)+(e.featured?10:0)
+      -Math.min(e._driveMin||0,180)/4+(e.id*13+day*19)%23;
+  }
+  rest.sort((a,b)=>score(b)-score(a));
+  while(first.length<5 && rest.length){
+    const value=e=>score(e)-(recent.has(e.id)?500-25*Math.min(10,day-recent.get(e.id)):0)
+      -(first.some(v=>v.image===e.image)?160:0)-(first.some(v=>v.area===e.area)?60:0)
+      -(first.some(v=>v.type===e.type)?25:0);
+    let at=0;
+    for(let i=1;i<rest.length;i++)if(value(rest[i])>value(rest[at]))at=i;
+    first.push(rest.splice(at,1)[0]);
+  }
+  first.forEach(e=>recent.set(e.id,day));
+  const ordered=first.slice();
+  while(rest.length){
+    const tail=ordered.slice(-4);
+    let i=rest.findIndex(e=>!tail.some(v=>v.image===e.image||v.link===e.link||v.area===e.area));
+    if(i<0)i=rest.findIndex(e=>e.image!==ordered.at(-1)?.image);
+    ordered.push(rest.splice(Math.max(0,i),1)[0]);
+  }
+  return ordered;
+}
 function winterEvent(r){
   const types=r.place==='o'?['outdoor']:r.place==='i'?['indoor']:['outdoor','indoor'];
   if(/קרח|החלקה|מחליקים|ספורט|סקי|תנועה|כדורגל|מזחלות|בריכ/.test(r.title))types.push('sport');
@@ -2838,7 +3458,7 @@ function winterEvent(r){
   if([176,178,141].includes(r.id))types.push('theater');
   if(r.category&&!types.includes(r.category))types.push(r.category);
   const days=r.days.map(i=>winterDates[i]);
-  return {id:260000+r.id,days,date:days.find(d=>d>=nlToday())||days[0],endDate:'',title:r.title,desc:r.desc,time:r.h,link:r.url,ticket:r.ticket,image:winterPhotos[r.photo],illustration:r.illustration,
+  return {id:260000+r.id,days,isNew:r.id>=205,date:days.find(d=>d>=nlToday())||days[0],endDate:'',title:r.title,desc:r.desc,time:r.h,link:r.url,ticket:r.ticket,image:winterPhotos[r.photo],illustration:r.illustration,
     location:r.venue?r.venue+", "+r.city:r.city,museumkaart:!!r.museumkaart,area:r.city,lat:r.loc[1],lng:r.loc[2],types,type:types.at(-1),featured:r.star,free:r.price==='f',price:r.view?'צפייה חופשית':r.price==='f'?'חינם':'בתשלום',ages:r.max<18?'גילי '+r.age+' עד '+r.max:r.age?'מגיל '+r.age:'כל הגילים'};
 }
 function showWinter(){
@@ -2849,6 +3469,7 @@ function showWinter(){
   document.querySelector('.no-results-text').textContent='לא נמצאו פעילויות מתאימות';
   document.querySelector('.no-results-sub').textContent='נסו יום אחר או שנו את הסינון';
   document.querySelector('.duration-pills')?.closest('.filter-group')?.remove();
+  document.querySelector('#filterSheet .duration-pill')?.closest('.filter-sheet-section')?.remove();
   const select=document.createElement('select');
   select.setAttribute('aria-label','בחירת יום בחופשה');
   select.id='winterDay';
@@ -3362,7 +3983,7 @@ function cardHTML(e, i, displayDate) {
   const shareText = `${e.title}\n${e.location}\n${dateLabel} | ${e.time}\n${e.price}\n${e.link ? e.link + '\n' : ''}\nלפעילויות נוספות בקרו ב"אז מה עושים היום?"\nhttps://fun.israelis.nl`;
   const whatsappText = encodeURIComponent(shareText);
   const fbUrl = encodeURIComponent(e.link || 'https://fun.israelis.nl');
-  const navQuery = e.days?({260001:'Kastanjeplein Den Haag',260003:'Amsterdam Light Festival',260049:'Cool Event Scheveningen',260048:'Prins Bernhardlaan 2 Diemen',260153:'De Meerkamp Amstelveen'}[e.id]||e.location+', Nederland'):e.location || [e.title, e.area].filter(Boolean).join(' ');
+  const navQuery = e.isNew?e.location+', Nederland':e.days?({260001:'Kastanjeplein Den Haag',260003:'Amsterdam Light Festival',260049:'Cool Event Scheveningen',260048:'Prins Bernhardlaan 2 Diemen',260153:'De Meerkamp Amstelveen'}[e.id]||e.location+', Nederland'):e.location || [e.title, e.area].filter(Boolean).join(' ');
   const navUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(navQuery);
   const imgUrl = getImageURL(e.image);
   const noImgStyle = `background:var(--gradient-soft);display:flex;align-items:center;justify-content:center;font-size:40px;`;
@@ -3378,7 +3999,7 @@ function cardHTML(e, i, displayDate) {
 
       <div class="event-body">
         <div class="event-tags">
-          ${e.featured ? '<span class="etag etag-featured">⭐ מומלץ</span>' : ''}
+          ${e.days?.length===1?'<span class="etag etag-featured">רק ביום הזה</span>':e.isNew?'<span class="etag etag-featured">חדש בלוח</span>':e.featured ? '<span class="etag etag-featured">⭐ מומלץ</span>' : ''}
           <span class="etag etag-area">📍 ${e.area}</span>
           ${e.types.map(t => `<span class="etag etag-type">${typeEmoji(t)} ${typeLabel(t)}</span>`).join('')}
           ${e.free ? '<span class="etag etag-free">🆓 חינם</span>' : ''}
@@ -3500,14 +4121,9 @@ function renderCalendar() {
   let idx = 0;
 
   winterGroups=groups;
-  sorted.forEach((date,di) => {
-    if(winter){
-      const score=e=>(e.featured&&di===0?-100:0)+e.days.length*3+(e.illustration?12:0)+((e.id*17+di*13)%31);
-      if(userLat==null)groups[date].sort((a,b)=>score(a)-score(b));
-      const first=[];
-      for(const row of groups[date])if(first.length<5&&!first.some(e=>e.image===row.image||e.area===row.area))first.push(row);
-      if(userLat==null)groups[date]=[...first,...groups[date].filter(e=>!first.includes(e))];
-    }
+  const recent=new Map();
+  sorted.forEach(date => {
+    if(winter)groups[date]=rankHoliday(groups[date],date,recent);
     const holiday = getHolidayInfo(date);
     const badge = holiday ? `<span class="cal-holiday-badge">${holiday.name}</span>` : '';
     html += `
@@ -4095,12 +4711,14 @@ loadEvents();
   const section = document.querySelector('.articles-preview-section');
   try {
     const ARTICLES_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQCExzP4oP5lNa2JA5SOCRQ49TBxECUYEaAll9BXJ28GE4ojTifUq3jjuL-U9gEdRdz5IUVJnAM0pSX/pub?gid=478633181&single=true&output=csv';
-    // Force fresh fetch on every page load: per-load cache buster + no-store.
-    const resp = await fetch(ARTICLES_CSV + '&_cb=' + Date.now(), { cache: 'no-store' });
-    if (!resp.ok) return;
-    const text = await resp.text();
-    const rows = parseCSV(text);
-
+    let rows;
+    if(winter){
+      rows=[{"category":"טיולים","title":"סיבוב באוטרכט שלא עולה כלום, גם אם אין לכם מחליקיים","summary":"ארבע תחנות שאפשר לחבר או לפרק, לפי השעה שבה הצלחתם לצאת מהבית.","date":"2026-12-19","image":"https://assets.plaece.nl/odp-ubase/image/kvk-2026-artist-impression-v05-text-2880x1620-1_540423061.jpg","image_credit":"הדמיה מתוך Kleur de Stad","hero":"HERO","featured":0,"link":"articles.html?article=%D7%A1%D7%99%D7%91%D7%95%D7%91%20%D7%91%D7%90%D7%95%D7%98%D7%A8%D7%9B%D7%98%20%D7%A9%D7%9C%D7%90%20%D7%A2%D7%95%D7%9C%D7%94%20%D7%9B%D7%9C%D7%95%D7%9D%2C%20%D7%92%D7%9D%20%D7%90%D7%9D%20%D7%90%D7%99%D7%9F%20%D7%9C%D7%9B%D7%9D%20%D7%9E%D7%97%D7%9C%D7%99%D7%A7%D7%99%D7%99%D7%9D","content":"available"},{"category":"מדריכים","title":"מה פתוח ב־25 בדצמבר וב־1 בינואר?","summary":"בשני הימים האלה שווה לבדוק את השעה לפני שבודקים כמה זמן לוקח להגיע.","date":"2026-12-19","image":"https://cdn.sanity.io/images/49fr30wg/production/5477137f798a1e238c291141d48315f31ad03b2c-2000x1334.jpg?auto=format&fit=crop&h=1760&rect=91%2C0%2C1819%2C1334&w=2400","image_credit":"תמונה מתוך NEMO","hero":"","featured":1,"link":"articles.html?article=%D7%9E%D7%94%20%D7%A4%D7%AA%D7%95%D7%97%20%D7%91%D6%BE25%20%D7%91%D7%93%D7%A6%D7%9E%D7%91%D7%A8%20%D7%95%D7%91%D6%BE1%20%D7%91%D7%99%D7%A0%D7%95%D7%90%D7%A8%3F","content":"available"},{"category":"מדריכים","title":"שני הורים, ילד בן שש ונערה בת 14 נכנסים למוזיאון","summary":"זה נשמע כמו התחלה של בדיחה. בקופה ההבדל בין ארבע האפשרויות מגיע ל־51 אירו.","date":"2026-12-19","image":"https://nextnature.org/_ipx/w_1500%26q_80/https%3A/cms.nextnature.net/media/pages/events/kerstvakantie/8bb3f3f469-1796112984/kerstvakantie_gezin_2026_kl.jpg","image_credit":"תמונה מתוך Next Nature Museum","hero":"","featured":2,"link":"articles.html?article=%D7%A9%D7%A0%D7%99%20%D7%94%D7%95%D7%A8%D7%99%D7%9D%2C%20%D7%99%D7%9C%D7%93%20%D7%91%D7%9F%20%D7%A9%D7%A9%20%D7%95%D7%A0%D7%A2%D7%A8%D7%94%20%D7%91%D7%AA%2014%20%D7%A0%D7%9B%D7%A0%D7%A1%D7%99%D7%9D%20%D7%9C%D7%9E%D7%95%D7%96%D7%99%D7%90%D7%95%D7%9F","content":"available"},{"category":"טיפים","title":"מה עושים כשהילד מבין את ההוראות ואתם עדיין במילה הראשונה?","summary":"שלוש פעילויות שאפשר להתחיל דרך הידיים והעיניים, ואחת שכדאי לבדוק היטב לפני שקונים לה כרטיס.","date":"2026-12-19","image":"https://www.muzeeum.nl/sites/default/files/styles/16/public/2026-11/_nik5286_x.jpg.JPG?itok=gZLRatqT","image_credit":"תמונה מתוך muZEEum","hero":"","featured":3,"link":"articles.html?article=%D7%9E%D7%94%20%D7%A2%D7%95%D7%A9%D7%99%D7%9D%20%D7%9B%D7%A9%D7%94%D7%99%D7%9C%D7%93%20%D7%9E%D7%91%D7%99%D7%9F%20%D7%90%D7%AA%20%D7%94%D7%94%D7%95%D7%A8%D7%90%D7%95%D7%AA%20%D7%95%D7%90%D7%AA%D7%9D%20%D7%A2%D7%93%D7%99%D7%99%D7%9F%20%D7%91%D7%9E%D7%99%D7%9C%D7%94%20%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%94%3F","content":"available"},{"category":"טיולים","title":"הקטן רוצה לצייר. הגדולה רוצה מיינקראפט. אפשר גם וגם","summary":"ארבעה תאריכים בהארלם שבהם שתי הפעילויות מתקיימות באותו מוזיאון. יש גם הפסקה באמצע שצריך לקחת בחשבון.","date":"2026-12-19","image":"https://teylers-museum.b-cdn.net/images/y0okf1lj/production/879a92bc37806ada2afc9af1680b92bbc4c4c06a-3072x4080.jpg?auto=format&w=820","image_credit":"תמונה מתוך Teylers Museum","hero":"","featured":4,"link":"articles.html?article=%D7%94%D7%A7%D7%98%D7%9F%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A6%D7%99%D7%99%D7%A8.%20%D7%94%D7%92%D7%93%D7%95%D7%9C%D7%94%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9E%D7%99%D7%99%D7%A0%D7%A7%D7%A8%D7%90%D7%A4%D7%98.%20%D7%90%D7%A4%D7%A9%D7%A8%20%D7%92%D7%9D%20%D7%95%D7%92%D7%9D","content":"available"}];
+    }else{
+      const resp=await fetch(ARTICLES_CSV+'&_cb='+Date.now(),{cache:'no-store'});
+      if(!resp.ok)return;
+      rows=parseCSV(await resp.text());
+    }
     // Hero article: single article marked "HERO" in the "hero" column
     const heroRow = rows.find(r => r.title && typeof r.hero === 'string' && r.hero.trim().toUpperCase() === 'HERO');
     if (heroRow) {
@@ -4137,7 +4755,7 @@ loadEvents();
         title: r.title,
         summary: r.summary || '',
         image: r.image ? (r.image.startsWith('http') ? r.image : (r.image.startsWith('images/') ? r.image : 'images/' + r.image)) : null,
-        link: r.link || 'articles.html',
+        link: r.content?.trim() ? 'articles.html?article='+encodeURIComponent(r.title) : (r.link || 'articles.html'),
         priority: Number(r.featured),
       }))
       .filter(a => Number.isFinite(a.priority) && a.priority > 0)
